@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 45px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+h1 {
+  color: #ff3366;
+  font-size: 2.6rem;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  position: relative;
+  height: 140px;
+}
+
+button {
+  padding: 14px 32px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#yes {
+  background: #ff3366;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.15);
+}
+
+#no {
+  background: #ddd;
+  color: #444;
+  position: absolute;
+}
+
+/* hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💕</h1>
+  <div class="buttons">
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 💔</button>
+  </div>
+  <p id="msg" style="margin-top:20px;color:#ff3366;"></p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+let attempts = 0;
+
+// initial position
+noBtn.style.left = "160px";
+noBtn.style.top = "20px";
+
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 120);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", () => {
+  attempts++;
+  moveNoButton();
+
+  if (attempts === 3) msg.innerText = "Hey 😅 stop trying!";
+  if (attempts === 6) msg.innerText = "This button doesn’t like you 💀";
+  if (attempts === 9) msg.innerText = "Just click YES already 😭💘";
+  if (attempts > 12) {
+    noBtn.innerText = "PLEASE 🥺";
+  }
+});
+
+// yes click
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:'Comic Sans MS', cursive;
+    text-align:center;
+  ">
+    <h1 style="font-size:3.5rem;color:white;">YAAAAAY 💖🥰</h1>
+    <p style="font-size:1.8rem;color:white;">
+      Best Valentine ever 😘💘
+    </p>
+  </div>
+  `;
+});
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = Math.random() > 0.5 ? "💖" : "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}, 250);
+</script>
+
+</body>
+</html>
